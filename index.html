@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Planejamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="eyebrow">Diário de Planejamento &middot; uso pessoal</div>
+    <h1>Sua semana de aulas</h1>
+    <p>Turmas, planejamentos e atividades, tudo num só lugar.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="semana">Semana</button>
+    <button class="tab-btn" data-tab="turmas">Turmas</button>
+    <button class="tab-btn" data-tab="planejamentos">Planejamentos</button>
+    <button class="tab-btn" data-tab="atividades">Atividades &amp; Avaliações</button>
+  </nav>
+
+  <main class="panel">
+
+    <!-- SEMANA -->
+    <section class="tab-panel active" id="tab-semana">
+      <h2 class="section-title">Sua semana</h2>
+      <p class="section-sub">Veja o que precisa ser planejado antes de cada aula.</p>
+
+      <div class="week-nav">
+        <button id="prevWeek">&larr; Semana anterior</button>
+        <div class="range" id="weekRange">--</div>
+        <button class="today-btn" id="todayWeek">Semana atual</button>
+        <button id="nextWeek">Próxima semana &rarr;</button>
+      </div>
+
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- TURMAS -->
+    <section class="tab-panel" id="tab-turmas">
+      <h2 class="section-title">Suas turmas</h2>
+      <p class="section-sub">Cadastre cada turma e os dias da semana em que ela tem aula.</p>
+
+      <form class="card-form" id="formTurma">
+        <input type="hidden" id="turmaId">
+        <div class="form-row">
+          <div class="field">
+            <label>Nome da turma</label>
+            <input type="text" id="turmaNome" placeholder="Ex: 7º Ano B — Matemática" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Dias de aula</label>
+            <div class="days-picker" id="turmaDias">
+              <label><input type="checkbox" value="1"> Seg</label>
+              <label><input type="checkbox" value="2"> Ter</label>
+              <label><input type="checkbox" value="3"> Qua</label>
+              <label><input type="checkbox" value="4"> Qui</label>
+              <label><input type="checkbox" value="5"> Sex</label>
+              <label><input type="checkbox" value="6"> Sáb</label>
+            </div>
+          </div>
+          <div class="field small">
+            <label>Cor</label>
+            <div class="color-swatches" id="turmaCores"></div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Salvar turma</button>
+        <button type="button" class="btn-secondary" id="cancelTurmaEdit" style="display:none;">Cancelar edição</button>
+      </form>
+
+      <div id="listaTurmas"></div>
+    </section>
+
+    <!-- PLANEJAMENTOS -->
+    <section class="tab-panel" id="tab-planejamentos">
+      <h2 class="section-title">Planejamentos</h2>
+      <p class="section-sub">O que você vai ensinar em cada turma, semana a semana.</p>
+
+      <form class="card-form" id="formPlanejamento">
+        <input type="hidden" id="planId">
+        <div class="form-row">
+          <div class="field">
+            <label>Turma</label>
+            <select id="planTurma" required></select>
+          </div>
+          <div class="field small">
+            <label>Semana (qualquer dia dela)</label>
+            <input type="date" id="planSemana" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Título / assunto</label>
+            <input type="text" id="planTitulo" placeholder="Ex: Frações — introdução" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Conteúdo do planejamento</label>
+            <textarea id="planConteudo" placeholder="Objetivos, conteúdo, materiais, metodologia..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Salvar planejamento</button>
+        <button type="button" class="btn-secondary" id="cancelPlanEdit" style="display:none;">Cancelar edição</button>
+      </form>
+
+      <div class="filter-row">
+        <select id="filterPlanTurma"><option value="">Todas as turmas</option></select>
+      </div>
+      <div id="listaPlanejamentos"></div>
+    </section>
+
+    <!-- ATIVIDADES -->
+    <section class="tab-panel" id="tab-atividades">
+      <h2 class="section-title">Atividades &amp; avaliações</h2>
+      <p class="section-sub">O que será produzido ou aplicado, e quando.</p>
+
+      <form class="card-form" id="formAtividade">
+        <input type="hidden" id="atvId">
+        <div class="form-row">
+          <div class="field">
+            <label>Turma</label>
+            <select id="atvTurma" required></select>
+          </div>
+          <div class="field small">
+            <label>Tipo</label>
+            <select id="atvTipo">
+              <option value="atividade">Atividade</option>
+              <option value="avaliacao">Avaliação</option>
+            </select>
+          </div>
+          <div class="field small">
+            <label>Data</label>
+            <input type="date" id="atvData" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Título</label>
+            <input type="text" id="atvTitulo" placeholder="Ex: Lista de exercícios — frações" required>
+          </div>
+          <div class="field small">
+            <label>Valor / peso (opcional)</label>
+            <input type="text" id="atvValor" placeholder="Ex: 2,0 pts">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Descrição</label>
+            <textarea id="atvDescricao" placeholder="Instruções, critérios, materiais necessários..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Salvar</button>
+        <button type="button" class="btn-secondary" id="cancelAtvEdit" style="display:none;">Cancelar edição</button>
+      </form>
+
+      <div class="filter-row">
+        <select id="filterAtvTurma"><option value="">Todas as turmas</option></select>
+        <select id="filterAtvTipo">
+          <option value="">Atividades e avaliações</option>
+          <option value="atividade">Só atividades</option>
+          <option value="avaliacao">Só avaliações</option>
+        </select>
+      </div>
+      <div id="listaAtividades"></div>
+    </section>
+
+  </main>
+
+  <footer class="reset-row">
+    <button id="resetAll">Apagar todos os dados salvos</button>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
